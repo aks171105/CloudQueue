@@ -1,0 +1,9 @@
+# Local environment
+
+Use the root README commands. The same local image runs two processes in separate containers. Moto serves SQS and DynamoDB on port 5000. The API waits for Moto, creates resources using local.init, and exposes port 8080. No account, credentials, Docker socket or paid subscription is needed. State is intentionally ephemeral. Restarting Moto loses its data, so restart the adapter too. Use docker compose ps and docker compose logs --tail 30 api to check startup. An internal-only network prevented port publication on the tested Docker Desktop installation. The standard Compose bridge with loopback port bindings worked.
+
+## Emulator decision
+
+[LocalStack terms](https://www.localstack.cloud/legal/terms-of-service) restrict Hobby to personal noncommercial use. Its [plan matrix](https://docs.localstack.cloud/aws/licensing/) lists REST Gateway, Lambda, SQS, DynamoDB, CloudFormation, CloudWatch Logs and Metrics. Service inclusion alone cannot verify this SAM transform, partial event source mapping, Lambda runtime fidelity, alarm behavior or dashboard rendering. The [authentication guide](https://docs.localstack.cloud/aws/getting-started/auth-token/) describes the license token. For independent exploration, register a personal account, choose the eligible free Hobby license and authenticate via the CLI browser flow or provide the token privately to Docker via a local secret store. Never paste it into chat, Git, shell history or logs. Skip if a paid plan is required.
+
+CloudQueue uses Moto for reproducible account-free CI. Local adapters replace Gateway proxy routing and Lambda polling. IAM, scale-out, batching schedules, encryption enforcement, SAM deployment and CloudWatch require separate cloud checks. The local failure lab verifies actual emulator redrive rather than moving messages itself.
