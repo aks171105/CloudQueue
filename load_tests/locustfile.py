@@ -1,9 +1,10 @@
+import json
 import os
 import time
 import uuid
 from pathlib import Path
 
-from locust import HttpUser, constant, task
+from locust import HttpUser, constant, events, task
 
 
 class Buyer(HttpUser):
@@ -47,11 +48,6 @@ class Buyer(HttpUser):
             ) as read:
                 if read.status_code in (200, 404):
                     read.success()
-
-
-import json
-
-from locust import events
 
 
 @events.quitting.add_listener
