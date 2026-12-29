@@ -15,7 +15,7 @@ if errorlevel 1 (
 )
 ".venv\Scripts\python.exe" scripts\demo.py
 if errorlevel 1 (
-  echo Check Docker Desktop and the troubleshooting section in docs\interviewer-demo.md.
+  echo Check Docker Desktop and the troubleshooting section in README.md.
   pause
   exit /b 1
 )

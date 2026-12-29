@@ -21,4 +21,4 @@ Phase | Status | Change and execution | Outcome or next gate
 
 Phase 11 LIVE AWS VERIFIED • Hosted OIDC deployment, signed smoke, worker processing, duplicate handling, actual SQS redrive and DLQ alarm captured. Approved teardown verified DELETE_COMPLETE and zero remaining project resources. Cloud load testing excluded by request.
 
-Phase 12 LOCALLY VERIFIED • Re-ran 20 unit tests and three Docker-backed tests, Ruff, the offline demo and its Windows launcher. Saved private release and AWS records and [interviewer guide](docs/interviewer-demo.md). GitHub deployments disabled after verification.
+Phase 12 LOCALLY VERIFIED • Re-ran 20 unit tests and three Docker-backed tests, Ruff, the offline demo and its Windows launcher. Saved private release and AWS records. GitHub deployments disabled after verification.

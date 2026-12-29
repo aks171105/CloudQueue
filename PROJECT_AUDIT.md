@@ -14,7 +14,7 @@ load_tests/           local and cloud clients, reconciliation, completion analys
 scripts/              benchmark.ps1, smoke.py
 benchmarks/raw/       Locust CSV, final statistics, order timestamps, worker and failure logs
 docs/                 architecture, API, setup, testing, benchmark, deployment, costs,
-                      security, monitoring, runbook, learning, interview, resume evidence
+                      security, monitoring, runbook
 root                  README, status, audit, Dockerfile, Compose, local.py, SAM template,
                       example SAM configuration, pyproject, requirements, coverage.xml
 ```
@@ -44,7 +44,7 @@ Only synthetic records were used. Local ports are unauthenticated on loopback. V
 
 Load testing remained local by request. The hosted workflow used main-only environment access and manual dispatch. Push deployment stayed disabled. Do not claim production operation or incident experience.
 
-Resume claim | Implementation | Verification status | Supporting evidence | Remaining limitations
+Capability | Implementation | Verification status | Supporting evidence | Remaining limitations
 ---|---|---|---|---
 Event-driven orders, conditional inserts, retries and DLQ | src and template.yaml | LIVE AWS VERIFIED | queue trace, HTTP test and AWS logs | mixed single-batch assertion tested locally
 20.29 requests/s at 77 ms p99 | Locust POST | LOCALLY VERIFIED | 231215 final JSON and GET reconciliation | short local run
@@ -53,4 +53,4 @@ Automated release and operational tooling | deploy.yml, SAM dashboard and nine a
 
 ## Final checkpoint • 30 December 2026
 
-The approved engineering scope is complete. The hosted workflow verified the release through a manual dispatch and automatic SAM and smoke steps. The private audit records permission corrections, retries, the alarm transition, final smoke and verified teardown. CloudFormation reported DELETE_COMPLETE. Subsequent checks found no remaining project resources. GitHub deployment is disabled and no cloud endpoint remains. No paid upgrade occurred. Cloud load was intentionally excluded. Use the [interview walkthrough](docs/interviewer-demo.md) and Demo-CloudQueue.cmd for the offline demonstration.
+The approved engineering scope is complete. The hosted workflow verified the release through a manual dispatch and automatic SAM and smoke steps. The private audit records permission corrections, retries, the alarm transition, final smoke and verified teardown. CloudFormation reported DELETE_COMPLETE. Subsequent checks found no remaining project resources. GitHub deployment is disabled and no cloud endpoint remains. No paid upgrade occurred. Cloud load was intentionally excluded. Use Demo-CloudQueue.cmd for the offline demonstration.

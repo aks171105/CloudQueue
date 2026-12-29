@@ -32,7 +32,7 @@ Deletion loses the demo table, queues and logs. Check retained artifacts, object
 
 ## Reproducing the project-specific release
 
-For a separately authorized new installation, first create a private S3 artifact bucket with all public access blocks enabled in Mumbai. Use your own globally unique bucket name. Verify the account and Free plan. Build locally and review a CloudFormation change set before execution. These are cloud writes, so skip this section for an interview.
+For a separately authorized new installation, first create a private S3 artifact bucket with all public access blocks enabled in Mumbai. Use your own globally unique bucket name. Verify the account and Free plan. Build locally and review a CloudFormation change set before execution. The local demo does not require these cloud operations.
 
 ```powershell
 $env:AWS_PROFILE='cloudqueue'

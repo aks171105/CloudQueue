@@ -17,9 +17,9 @@ flowchart LR
 
 **Current status** — AWS resources were removed after verification. CI remains active. Cloud deployment is disabled. The local demo works independently of AWS credits.
 
-## Interview demo
+## Local demo
 
-On the prepared Windows laptop, open Docker Desktop and double-click **Demo-CloudQueue.cmd**. See the [cold-start walkthrough](docs/interviewer-demo.md) and [recorded local output](docs/local-demo.txt). With Docker Desktop running, the cached image and prepared virtual environment, run the following from the repository root.
+After the Windows setup below, start Docker Desktop and double-click **Demo-CloudQueue.cmd** or run the command below. The demo checks validation, asynchronous processing and duplicate handling. [Sample output](docs/local-demo.txt)
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\demo.py
@@ -83,4 +83,4 @@ Use [testing](docs/testing.md) for failure injection and [Locust](load_tests/REA
 
 GitHub Actions verifies revisions and uploads test and coverage reports. The disabled deploy workflow rechecks main, requests short-lived credentials via OIDC, deploys with SAM and runs a signed smoke test. Follow the [cost gate](docs/cost-management.md), [security controls](docs/security.md) and [deployment and cleanup guide](docs/aws-deployment.md) before considering AWS. Never expose the local emulator to an untrusted network.
 
-Use [CloudWatch guidance](docs/monitoring.md) to interpret queue age, service alarms and partial failures. The [on-call runbook](docs/runbook.md) covers nine incident types. Start learning with the [guided walkthrough](docs/learning-guide.md), [92 interview questions](docs/interview-questions.md) and [resume evidence](docs/resume-evidence.md).
+Use [CloudWatch guidance](docs/monitoring.md) to interpret queue age, service alarms and partial failures. The [on-call runbook](docs/runbook.md) covers nine incident types.

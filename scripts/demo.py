@@ -1,4 +1,4 @@
-"""Offline interview demo. Requires the project's cached Docker image."""
+"""Offline order processing demo. Requires the project's cached Docker image."""
 
 import json
 import subprocess
