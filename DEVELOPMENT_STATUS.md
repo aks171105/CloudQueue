@@ -1,0 +1,4 @@
+# CloudQueue phases — 1 setup IN PROGRESS → producer → storage → retries → SAM and Docker → tests → benchmarks → monitoring → CI/CD → publication approval → AWS approval → audit
+Phases 2–4 IMPLEMENTED in src. Validation precedes publication. Conditional PutItem precedes duplicate classification. Per-record errors drive retries. Tests pending.
+5 IN PROGRESS Docker build and SAM validation. 8 IMPLEMENTED dashboard and nine alarms in template.yaml.
+1 LOCALLY VERIFIED Python 3.12 venv, Git main, pip install. 5 LOCALLY VERIFIED SAM lint/build, Docker loopback after removing internal network. 6 UNIT TESTED 20 passed, 96% src. INTEGRATION TESTED 2 Moto + 1 HTTP passed. 7 IN PROGRESS.

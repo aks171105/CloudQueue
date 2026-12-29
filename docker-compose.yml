@@ -1,0 +1,24 @@
+services:
+  moto:
+    build: .
+    image: cloudqueue-local
+    command: ["moto_server","-H","0.0.0.0"]
+    ports: ["127.0.0.1:5000:5000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:5000/')"]
+      interval: 3s
+      retries: 15
+    mem_limit: 1g
+  api:
+    image: cloudqueue-local
+    build: .
+    environment:
+      LOCAL_ENDPOINT: http://moto:5000
+    depends_on:
+      moto:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u; u.urlopen('http://localhost:8080/health')"]
+      interval: 5s
+    mem_limit: 512m

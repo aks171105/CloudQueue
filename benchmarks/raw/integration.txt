@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-8.4.2, pluggy-1.7.0 -- .\.venv\scripts\python.exe
+cachedir: .pytest_cache
+rootdir: .
+configfile: pyproject.toml
+plugins: locust-2.41.6, platformdirs-4.16.0, cov-7.0.0
+collecting ... collected 3 items
+
+tests/integration/test_queue.py::test_redrive {"timestamp": "2026-12-29T17:38:42.858541+00:00", "level": "INFO", "operation": "Accepted", "function": "producer", "request_id": "cfeeae40-f54f-421c-9968-cdce2c182e91", "duration_ms": 16.0, "error": "", "message_id": "f4f09a2b-399c-451d-aefc-2e0998d70085", "order_id": "abc", "correlation_id": "6f974e75-0613-4b4b-96cd-7b9b1a51c753"}
+{"timestamp": "2026-12-29T17:38:42.946247+00:00", "level": "ERROR", "operation": "DatabaseError", "function": "worker", "request_id": "fa8f1901-c1b6-450b-97d5-c0740737c5a2", "duration_ms": 31.0, "error": "DatabaseError", "message_id": "f4f09a2b-399c-451d-aefc-2e0998d70085", "receive_count": "1", "order_id": "abc", "correlation_id": "6f974e75-0613-4b4b-96cd-7b9b1a51c753"}
+{"timestamp": "2026-12-29T17:38:42.946247+00:00", "level": "ERROR", "operation": "Invalid", "function": "worker", "request_id": "fa8f1901-c1b6-450b-97d5-c0740737c5a2", "duration_ms": 0.0, "error": "Invalid", "message_id": "56293ec4-9bd6-447c-b455-fcd3ca2afee9", "receive_count": "1"}
+{"timestamp": "2026-12-29T17:38:46.297733+00:00", "level": "INFO", "operation": "Processed", "function": "worker", "request_id": "13bc55ee-0a0b-4192-b68d-f8e14f1afdc3", "duration_ms": 0.0, "error": "", "message_id": "f4f09a2b-399c-451d-aefc-2e0998d70085", "receive_count": "2", "order_id": "abc", "correlation_id": "6f974e75-0613-4b4b-96cd-7b9b1a51c753"}
+{"timestamp": "2026-12-29T17:38:46.297733+00:00", "level": "ERROR", "operation": "Invalid", "function": "worker", "request_id": "13bc55ee-0a0b-4192-b68d-f8e14f1afdc3", "duration_ms": 0.0, "error": "Invalid", "message_id": "56293ec4-9bd6-447c-b455-fcd3ca2afee9", "receive_count": "2"}
+{"timestamp": "2026-12-29T17:38:46.334452+00:00", "level": "INFO", "operation": "Accepted", "function": "producer", "request_id": "4473096a-3c1d-4b08-a601-b21db2d20efa", "duration_ms": 15.0, "error": "", "message_id": "6a4b5022-b555-4b41-a460-d53c4ff169a7", "order_id": "abc", "correlation_id": "b89e5bf3-c9a1-4f62-a39a-78b9fc1f2983"}
+{"timestamp": "2026-12-29T17:38:46.343560+00:00", "level": "INFO", "operation": "Accepted", "function": "producer", "request_id": "9578a593-2ca9-4a30-a1e8-7e22bcf268d5", "duration_ms": 0.0, "error": "", "message_id": "50f382fa-ec69-416e-83c2-ea3fe5137df5", "order_id": "abc", "correlation_id": "9ef81be1-657a-4ee4-a38c-3ed465f53281"}
+{"timestamp": "2026-12-29T17:38:46.376127+00:00", "level": "INFO", "operation": "Duplicate", "function": "worker", "request_id": "210d33e7-9024-4127-b730-5d0f2038e81d", "duration_ms": 16.0, "error": "", "message_id": "6a4b5022-b555-4b41-a460-d53c4ff169a7", "receive_count": "1", "order_id": "abc", "correlation_id": "b89e5bf3-c9a1-4f62-a39a-78b9fc1f2983"}
+{"timestamp": "2026-12-29T17:38:46.395583+00:00", "level": "ERROR", "operation": "Conflict", "function": "worker", "request_id": "210d33e7-9024-4127-b730-5d0f2038e81d", "duration_ms": 31.0, "error": "Conflict", "message_id": "50f382fa-ec69-416e-83c2-ea3fe5137df5", "receive_count": "1", "order_id": "abc", "correlation_id": "9ef81be1-657a-4ee4-a38c-3ed465f53281"}
+{"timestamp": "2026-12-29T17:38:49.717992+00:00", "level": "ERROR", "operation": "Invalid", "function": "worker", "request_id": "ea6d4758-4a59-4b8e-9192-548a5472be53", "duration_ms": 0.0, "error": "Invalid", "message_id": "56293ec4-9bd6-447c-b455-fcd3ca2afee9", "receive_count": "3"}
+{"timestamp": "2026-12-29T17:38:49.747620+00:00", "level": "ERROR", "operation": "Conflict", "function": "worker", "request_id": "ea6d4758-4a59-4b8e-9192-548a5472be53", "duration_ms": 32.0, "error": "Conflict", "message_id": "50f382fa-ec69-416e-83c2-ea3fe5137df5", "receive_count": "2", "order_id": "abc", "correlation_id": "9ef81be1-657a-4ee4-a38c-3ed465f53281"}
+{"timestamp": "2026-12-29T17:38:53.076445+00:00", "level": "ERROR", "operation": "Conflict", "function": "worker", "request_id": "db046b9e-f1c0-483f-b756-42f609f405e0", "duration_ms": 16.0, "error": "Conflict", "message_id": "50f382fa-ec69-416e-83c2-ea3fe5137df5", "receive_count": "3", "order_id": "abc", "correlation_id": "9ef81be1-657a-4ee4-a38c-3ed465f53281"}
+DLQ ['56293ec4-9bd6-447c-b455-fcd3ca2afee9', '50f382fa-ec69-416e-83c2-ea3fe5137df5']
+PASSED
+tests/integration/test_queue.py::test_race {"timestamp": "2026-12-29T17:38:57.600800+00:00", "level": "INFO", "operation": "Accepted", "function": "producer", "request_id": "7053aaaf-5216-4dd1-b711-00afbf5b106a", "duration_ms": 16.0, "error": "", "message_id": "38adb932-8a36-4bfd-b4d4-3efc18eecc7c", "order_id": "abc", "correlation_id": "422a7348-28b0-4410-b401-635d879648c5"}
+['Processed', 'Duplicate', 'Duplicate', 'Duplicate']
+PASSED
+tests/end_to_end/test_http.py::test_http PASSED
+
+============================= 3 passed in 16.17s ==============================

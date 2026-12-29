@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+pythonpath=["src","."]
+testpaths=["tests"]
+[tool.ruff]
+target-version="py312"
+extend-exclude=[".aws-sam"]
+[tool.ruff.lint]
+extend-select=["I"]
