@@ -20,8 +20,6 @@ jobs:
     timeout-minutes: 20
     env:
       STACK: ${{ vars.STACK }}
-      BUCKET: ${{ vars.ARTIFACT_BUCKET }}
-      EXECUTION: ${{ vars.EXECUTION_ROLE }}
       SAM_CLI_TELEMETRY: '0'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -35,11 +33,22 @@ jobs:
           pipx run --spec aws-sam-cli==1.176.0 sam build
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739
         with:
+          mask-aws-account-id: true
+          retry-max-attempts: 2
           aws-region: ${{ vars.REGION }}
           role-to-assume: ${{ vars.DEPLOY_ROLE }}
           role-session-name: cloudqueue-${{ github.run_id }}
-      - run: |
+      - name: Verify active Free plan and credit reserve
+        run: |
+          aws freetier get-account-plan-state --region us-east-1 |
+            jq -e '.accountPlanType == "FREE" and .accountPlanStatus == "ACTIVE" and .accountPlanRemainingCredits.unit == "USD" and (.accountPlanRemainingCredits.amount | tonumber) >= 5' >/dev/null
+      - name: Update existing stack and verify signed order
+        run: |
           set -eu
+          BUCKET='${{ vars.ARTIFACT_BUCKET }}'
+          EXECUTION='${{ vars.EXECUTION_ROLE }}'
+          echo "::add-mask::$BUCKET"
+          echo "::add-mask::$EXECUTION"
           pipx run --spec aws-sam-cli==1.176.0 sam deploy --stack-name "$STACK" --s3-bucket "$BUCKET" --s3-prefix "$STACK" --role-arn "$EXECUTION" --capabilities CAPABILITY_IAM --no-confirm-changeset --no-fail-on-empty-changeset
           status=$(aws cloudformation describe-stacks --stack-name "$STACK" --query 'Stacks[0].StackStatus' --output text)
           [[ "$status" = CREATE_COMPLETE || "$status" = UPDATE_COMPLETE ]]
