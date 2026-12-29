@@ -1,0 +1,7 @@
+# Trust boundaries
+
+Use synthetic identifiers. Local Python HTTP and Moto have no authentication. Ports bind to IPv4 loopback. Other local users and containers on the Compose network must be trusted. Local SDK calls accept only the two explicit Moto URLs with dummy credentials. No host AWS directory or Docker socket is mounted. Lambda mode requires MODE=aws and a Lambda function name. Do not copy cloud configuration into local processes.
+
+AWS REST uses IAM. Restrict execute-api:Invoke to dev POST orders and GET orders/* on this API for authorized operators. Every reader can see every order. There is no per-customer isolation. The producer only sends, the reader only gets, and the worker consumes one queue and gets or puts one table. SAM generates execution roles including basic logging privileges. SQS uses managed encryption and DynamoDB uses default encryption at rest. HTTPS protects cloud requests. Hash comparison detects changed order content, without authenticating the sender. Restrict queue writers.
+
+Logs omit bodies, prices, customer IDs, receipt handles and exception text. Order IDs remain searchable. Restrict log access, avoid personal data in keys and use the seven-day retention. Limit input to 4 KiB and envelopes to 8 KiB. Never include .env, AWS profiles or tokens in issues, Actions or Git. Rotate exposed credentials at their provider. Review pinned dependencies, action updates and stack changes before enabling deployment.
