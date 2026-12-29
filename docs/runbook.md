@@ -31,7 +31,7 @@ Compare 5XXError and integration time with producer and reader errors. Inspect s
 aws apigateway get-stage --rest-api-id (Get-StackResourceId Api) --stage-name dev
 aws logs tail "/aws/lambda/$reader" --since 10m
 ```
-A 503 can be a caught dependency error. Check incidents 2 and 6. Restore broken integration permissions or revert the last route change. Verify a signed submission and retrieval within the approved request allowance. Escalate persistent gateway-only failures to the platform owner.
+If only one IAM identity gets 500 and the handler has no matching log, check the integration credentials mode. For caller passthrough verify the caller can invoke that specific Lambda as well as the REST route. This occurred in the hosted verification exercise. A 503 can be a caught dependency error. Check incidents 2 and 6. Restore broken integration permissions or revert the last route change. Verify a signed submission and retrieval within the approved request allowance. Escalate persistent gateway-only failures to the platform owner.
 
 ## 2. Producer • P1 if sends stop
 

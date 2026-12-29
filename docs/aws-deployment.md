@@ -1,6 +1,6 @@
 # Approval-only deployment plan
 
-No live deployment is authorized. Complete the [cost gate](cost-management.md) and obtain explicit approval for identity setup, infrastructure, smoke requests and separately any load, fault injection or deletion. Use one dedicated sandbox account and region. Before making changes confirm the account with aws sts get-caller-identity.
+The initial CLI deployment was approved. Further changes require fresh approval. Complete the [cost gate](cost-management.md) and obtain explicit approval for identity setup, infrastructure, smoke requests and separately any load, fault injection or deletion. Use one dedicated sandbox account and region. Before making changes confirm the account with aws sts get-caller-identity.
 
 ## Identity and protection
 
@@ -9,8 +9,8 @@ No live deployment is authorized. Complete the [cost gate](cost-management.md) a
 ```json
 {"Effect":"Allow","Principal":{"Federated":"arn:aws:iam::ACCOUNT:oidc-provider/token.actions.githubusercontent.com"},"Action":"sts:AssumeRoleWithWebIdentity","Condition":{"StringEquals":{"token.actions.githubusercontent.com:aud":"sts.amazonaws.com","token.actions.githubusercontent.com:sub":"repo:aks171105@190359592/CloudQueue@1516983809:environment:aws-dev"}}}
 ```
-3. Grant the deployment role CloudFormation change-set creation, description, execution and stack inspection for cloudqueue-dev, the SAM transform and associated changesets. Limit S3 list, get and put to the dedicated private artifact bucket and stack prefix. Permit iam:PassRole only for the execution role to cloudformation.amazonaws.com. Scope execute-api:Invoke to the dev routes. For initial bootstrap approve the exact generated API ID after creation before granting smoke access or use a reviewed dedicated-account bootstrap policy. Never grant administrator access.
-4. The separate execution role trusts CloudFormation. Limit resource lifecycle actions to the stack's Lambda functions, mapping, generated IAM roles and policies, queues, table, REST resources, log groups, dashboard and alarms. Review generated names and permissions boundaries. Restrict passing function roles to Lambda. Prevent changes to deployment identities. Policies require account-specific review and are untested.
+3. Grant the deployment role CloudFormation change-set creation, description, execution and stack inspection for cloudqueue-dev, the SAM transform and associated changesets. Limit S3 list, get and put to the dedicated private artifact bucket and stack prefix. Permit iam:PassRole only for the execution role to cloudformation.amazonaws.com. Scope execute-api:Invoke to the dev routes and lambda:InvokeFunction to the two HTTP handlers. For initial bootstrap approve the exact generated API ID after creation before granting smoke access or use a reviewed dedicated-account bootstrap policy. Never grant administrator access.
+4. The separate execution role trusts CloudFormation. Limit resource lifecycle actions to the stack's Lambda functions, mapping, generated IAM roles and policies, queues, table, REST resources, log groups, dashboard and alarms. Review generated names and permissions boundaries. Restrict passing function roles to Lambda. Prevent changes to deployment identities. Review exact permissions for each target account. The narrower update-only policy used in the exercise is described below.
 5. Set environment variables REGION, STACK (cloudqueue-dev), ARTIFACT_BUCKET, EXECUTION_ROLE and DEPLOY_ROLE in GitHub environment variables. Use role ARNs. Set repository variable AWS_ENABLED=true only after approval. Keep AUTO_DEPLOY unset for manual dispatch. No access keys go in GitHub.
 
 ## Release and validation
@@ -29,3 +29,29 @@ aws cloudformation delete-stack --stack-name cloudqueue-dev
 aws cloudformation wait stack-delete-complete --stack-name cloudqueue-dev
 ```
 Deletion loses the demo table, queues and logs. Check retained artifacts, object versions, roles, alarms and billing. Remove only separately approved dedicated artifacts. Never delete a shared bucket or shared identity provider.
+
+## Reproducing the project-specific release
+
+For a separately authorized new installation, first create a private S3 artifact bucket with all public access blocks enabled in Mumbai. Use your own globally unique bucket name. Verify the account and Free plan. Build locally and review a CloudFormation change set before execution. These are cloud writes, so skip this section for an interview.
+
+```powershell
+$env:AWS_PROFILE='cloudqueue'
+$env:AWS_DEFAULT_REGION='ap-south-1'
+sam validate --lint
+sam build
+aws cloudformation package --template-file .aws-sam/build/template.yaml --s3-bucket $bucket --s3-prefix cloudqueue-dev --output-template-file .aws-sam/packaged.yml
+aws cloudformation create-change-set --stack-name cloudqueue-dev --change-set-name initial --change-set-type CREATE --template-body file://.aws-sam/packaged.yml --capabilities CAPABILITY_IAM
+aws cloudformation describe-change-set --stack-name cloudqueue-dev --change-set-name initial
+# Only after review and approval
+aws cloudformation execute-change-set --stack-name cloudqueue-dev --change-set-name initial
+aws cloudformation wait stack-create-complete --stack-name cloudqueue-dev
+```
+
+The verified deployment path uses a pre-existing stack. Resolve the physical IDs from list-stack-resources. Adapt the trust policy to your repository, check the immutable subject with the GitHub OIDC API, and protect the environment before enabling releases. The verified configuration used the following access scopes.
+
+| Role | Grants |
+|---|---|
+| GitHub release | freetier:GetAccountPlanState for the budget check. DescribeStacks, DescribeStackEvents, GetTemplate, GetTemplateSummary, CreateChangeSet, DescribeChangeSet, ExecuteChangeSet and DeleteChangeSet on the demo stack. CreateChangeSet on the regional SAM transform. PassRole only to CloudFormation for the specified execution role. Bucket location and listing on the dedicated bucket, read, write and abort multipart uploads under its cloudqueue-dev prefix. Allow execute-api:Invoke only on the two dev API routes. The integrations pass caller credentials, so grant lambda:InvokeFunction on Producer and Retrieval only. |
+| Stack update | CloudFormation service trust. CreateChangeSet on the SAM transform, GetObject for packages, read existing IAM execution roles, API, event mapping, table and queue attributes. GetFunction, GetFunctionConfiguration, ListTags and UpdateFunctionCode on the three stack functions. No general resource creation or deletion. |
+
+The OIDC release path cannot bootstrap a missing stack. Check the workflow summary and original run attempt history. The release job accepts a no-change deploy only when the stack is healthy and the signed smoke succeeds. For cleanup disable release access first. CloudFormation keeps its service role, so grant that role temporary delete permissions only for the physical resources in this stack, then delete the stack before removing the role. Confirm DELETE_COMPLETE. Inspect and remove only the dedicated artifacts and bucket. Check for other OIDC clients before removing a provider.

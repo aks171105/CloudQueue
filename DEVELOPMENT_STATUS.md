@@ -11,8 +11,14 @@ Phase | Status | Change and execution | Outcome or next gate
 5 Infrastructure | LOCALLY VERIFIED | docker compose build moto, docker compose up -d --no-build --wait, docker compose ps, sam validate --lint, sam build | Removed internal network after unreachable ports. Retried SAM with metadata and package access. Packaging succeeded.
 6 Quality | UNIT TESTED and INTEGRATION TESTED | .venv/scripts/python -m pytest tests/unit -q --cov=src --cov-report=term-missing --cov-report=xml --cov-report=html and pytest tests/integration tests/end_to_end -vs --tb=short | 20 + 3 passed. Ruff formatting and import fixes applied. 95.65% unit coverage.
 7 Performance | LOCALLY VERIFIED | ./scripts/benchmark.ps1 twice and .venv/scripts/python load_tests/completion.py | Added final counters after periodic CSV lag. 372 confirmed at ten users. Saturation at 25. docker compose stop completed.
-8 Operations | IMPLEMENTED | template.yaml validated, docs/monitoring.md and docs/runbook.md written | Live metrics, alarms and incident exercises unverified.
-9 Workflows | IMPLEMENTED | .github/workflows, scripts/smoke.py and load_tests/cloud.py. git ls-remote and gh api verified pins | Cloud clients unexecuted. Deployment disabled.
+8 Operations | IMPLEMENTED | template.yaml validated, docs/monitoring.md and docs/runbook.md written | Dashboard inspected. DLQ alarm observed during a controlled AWS drill.
+9 Workflows | IMPLEMENTED | .github/workflows, scripts/smoke.py and load_tests/cloud.py. git ls-remote and gh api verified pins | Signed smoke verified. Cloud load client intentionally unused.
 10 Publication | IMPLEMENTED and hosted CI verified | Approved gh repo create aks171105/CloudQueue --public --source=. --remote=origin --push, git push, gh run view, gh run download | First run superseded by import fix. Verified reports and updated deprecated action runtimes. Two successful runs linked in audit.
-11 AWS | BLOCKED | No provisioning, credentials, account access or live requests | Requires cost and account verification and explicit authorization.
+11 AWS | LIVE AWS VERIFIED | CLI release and signed functional checks | OIDC release, five receives, redrive and DLQ alarm verified. Load testing local by request.
 12 Documentation | IMPLEMENTED | README, docs, PROJECT_AUDIT.md, coverage and benchmark evidence | .venv/scripts/ruff check . and .venv/scripts/ruff format --check . passed. Local work complete.
+
+## Closeout
+
+Phase 11 LIVE AWS VERIFIED • Hosted OIDC deployment, signed smoke, worker processing, duplicate handling, actual SQS redrive and DLQ alarm captured. Approved teardown verified DELETE_COMPLETE and zero remaining project resources. Cloud load testing excluded by request.
+
+Phase 12 LOCALLY VERIFIED • Re-ran 20 unit tests and three Docker-backed tests, Ruff, the offline demo and its Windows launcher. Saved private release and AWS records and [interviewer guide](docs/interviewer-demo.md). GitHub deployments disabled after verification.

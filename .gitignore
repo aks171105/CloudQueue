@@ -9,3 +9,7 @@ __pycache__/
 .ruff_cache/
 samconfig.toml
 htmlcov/
+private-evidence/
+docs/aws-evidence.json
+docs/release-evidence.json
+docs/live-verification.md

@@ -4,7 +4,7 @@
 
 An educational Python backend for accepting orders while a queue absorbs bursts and database retries. It returns 202 after SQS confirms publication. A worker calculates the total and inserts each order once. Clients retrieve the first successfully stored version.
 
-**Verified locally and in GitHub CI.** 20 mocked tests, two Moto integration tests and one HTTP end-to-end test passed. Unit statement coverage was 95.65%. At ten simulated users the local POST endpoint handled **20.29 requests/s at 77 ms p99**, with zero failures and 372 confirmed rows. Completion p99 was about 201 ms. AWS deployment, IAM enforcement and CloudWatch operation remain unverified. [Measurements](docs/benchmark-results.md) · [Audit](PROJECT_AUDIT.md)
+**Verified locally, on GitHub Actions and in an AWS development environment.** 20 mocked tests, two Moto integration tests and one HTTP end-to-end test passed. Unit statement coverage was 95.65%. At ten simulated users the local POST endpoint handled **20.29 requests/s at 77 ms p99**, with zero failures and 372 confirmed rows. Completion p99 was about 201 ms. The [deployment workflow](https://github.com/aks171105/CloudQueue/actions/workflows/deploy.yml) passed its signed smoke test. Detailed cloud traces are kept privately. [Measurements](docs/benchmark-results.md) · [Audit](PROJECT_AUDIT.md)
 
 ```mermaid
 flowchart LR
@@ -13,6 +13,16 @@ flowchart LR
   Q --> W[Worker Lambda] -->|conditional insert| D[(DynamoDB)]
   Q -->|repeated failure| L[Dead-letter queue]
   G -->|GET| R[Retrieval Lambda] --> D
+```
+
+**Current status** — AWS resources were removed after verification. CI remains active. Cloud deployment is disabled. The local demo works independently of AWS credits.
+
+## Interview demo
+
+On the prepared Windows laptop, open Docker Desktop and double-click **Demo-CloudQueue.cmd**. See the [cold-start walkthrough](docs/interviewer-demo.md) and [recorded local output](docs/local-demo.txt). With Docker Desktop running, the cached image and prepared virtual environment, run the following from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\demo.py
 ```
 
 ## Run on Windows
