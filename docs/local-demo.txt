@@ -1,0 +1,20 @@
+CloudQueue | Local Docker + Moto | No AWS credentials needed
+POST quantity=0 -> 400 {"error": "Invalid order"}
+POST quantity=2 -> 202 {"order_id": "demo-40efa46be6d1", "correlation_id": "7bf02b88-fc22-49af-8768-d095ec9850ec", "status": "ACCEPTED", "message": "Order accepted for asynchronous processing"}
+GET -> 200 {
+  "order_id": "demo-40efa46be6d1",
+  "customer_id": "demo",
+  "product_id": "book",
+  "quantity": 2,
+  "unit_price": "499.00",
+  "currency": "INR",
+  "correlation_id": "7bf02b88-fc22-49af-8768-d095ec9850ec",
+  "submitted_at": "2026-12-29T18:59:04.288385+00:00",
+  "schema_version": 1,
+  "status": "PROCESSED",
+  "processed_at": "2026-12-29T18:59:04.314860+00:00",
+  "total_amount": "998.00"
+}
+POST quantity=2 -> 202 {"order_id": "demo-40efa46be6d1", "correlation_id": "2147fca6-a4eb-4ea2-a4ad-4e1305d01040", "status": "ACCEPTED", "message": "Order accepted for asynchronous processing"}
+PASS | Worker logged Duplicate. GET returned the unchanged original order.
+Trace: docker compose logs api | Select-String demo-40efa46be6d1
